@@ -91,6 +91,10 @@ These pages of the Camunda 7 adapter describe this adapter, too:
   for example `vanillabp.workflow-modules.<module>.message-time-to-live`.
 - [What becomes of a shared value](https://github.com/camunda-community-hub/vanillabp-camunda7-adapter/wiki/What-becomes-of-a-shared-value): what the engine stores as itself, and the
   serialization format the rest needs.
+- [A suspended workflow](https://github.com/camunda-community-hub/vanillabp-camunda7-adapter/wiki/A-suspended-workflow): what your call and the outbox do while a process instance is
+  suspended. Your call throws `io.vanillabp.spi.process.WorkflowSuspendedException`, as on Camunda 7. The engine's
+  own exception is `org.cibseven.bpm.engine.SuspendedEntityInteractionException`. The section "Coming from
+  version 1" there is about the Camunda 7 adapter only.
 - [Deviations](https://github.com/camunda-community-hub/vanillabp-camunda7-adapter/wiki/Deviations): where the adapter does not deliver what VanillaBP promises.
 - [Extending the adapter](https://github.com/camunda-community-hub/vanillabp-camunda7-adapter/wiki/Extending-the-adapter): for an extension running inside the engine. The interfaces are
   called `CibSevenEngineCustomizer`, `CibSevenEngineFacts` and so on, in the package `io.vanillabp.cibseven`.
