@@ -3,7 +3,7 @@
 This adapter connects a [VanillaBP](https://www.vanillabp.io) business application to
 [CIB seven](https://cibseven.org), an **embedded** workflow engine. CIB seven is a fork of Camunda 7 by CIB software
 GmbH: same API, same database tables, new package names. This adapter is the
-[Camunda 7 adapter](https://github.com/camunda-community-hub/vanillabp-camunda7-adapter/wiki) with CIB seven as the engine. Its code is made from the code of the Camunda 7 adapter, so
+[Camunda 7 adapter](https://github.com/vanillabp/camunda7-adapter/wiki) with CIB seven as the engine. Its code is made from the code of the Camunda 7 adapter, so
 the wiki of the Camunda 7 adapter holds here as well. Read `cibseven` where it says `camunda7`, and `CibSeven...`
 where it names a class `Camunda7...`. This page lists only what differs.
 
@@ -82,21 +82,21 @@ Your BPMN models stay as they are. CIB seven reads the namespace `http://camunda
 
 These pages of the Camunda 7 adapter describe this adapter, too:
 
-- [Transactional behavior](https://github.com/camunda-community-hub/vanillabp-camunda7-adapter/wiki/Transactional-behavior): which operations run after your transaction committed, and
+- [Transactional behavior](https://github.com/vanillabp/camunda7-adapter/wiki/Transactional-behavior): which operations run after your transaction committed, and
   what still answers inside it. It also says how a correlated message can wait for the workflow, see
-  [A message which comes before the workflow waits for it](https://github.com/camunda-community-hub/vanillabp-camunda7-adapter/wiki/Transactional-behavior#a-message-which-comes-before-the-workflow-waits-for-it).
-- [Configuration](https://github.com/camunda-community-hub/vanillabp-camunda7-adapter/wiki/Configuration): every key at `vanillabp.adapters.<adapter-id>.*`. The keys are named after the
+  [A message which comes before the workflow waits for it](https://github.com/vanillabp/camunda7-adapter/wiki/Transactional-behavior#a-message-which-comes-before-the-workflow-waits-for-it).
+- [Configuration](https://github.com/vanillabp/camunda7-adapter/wiki/Configuration): every key at `vanillabp.adapters.<adapter-id>.*`. The keys are named after the
   setters of the engine configuration, and CIB seven kept all of them. One key on that page is not an adapter key:
   `message-time-to-live`. It names no adapter id. You set it for a workflow module, a workflow or a single message,
   for example `vanillabp.workflow-modules.<module>.message-time-to-live`.
-- [What becomes of a shared value](https://github.com/camunda-community-hub/vanillabp-camunda7-adapter/wiki/What-becomes-of-a-shared-value): what the engine stores as itself, and the
+- [What becomes of a shared value](https://github.com/vanillabp/camunda7-adapter/wiki/What-becomes-of-a-shared-value): what the engine stores as itself, and the
   serialization format the rest needs.
-- [A suspended workflow](https://github.com/camunda-community-hub/vanillabp-camunda7-adapter/wiki/A-suspended-workflow): what your call and the outbox do while a process instance is
+- [A suspended workflow](https://github.com/vanillabp/camunda7-adapter/wiki/A-suspended-workflow): what your call and the outbox do while a process instance is
   suspended. Your call throws `io.vanillabp.spi.process.WorkflowSuspendedException`, as on Camunda 7. The engine's
   own exception is `org.cibseven.bpm.engine.SuspendedEntityInteractionException`. The section "Coming from
   version 1" there is about the Camunda 7 adapter only.
-- [Deviations](https://github.com/camunda-community-hub/vanillabp-camunda7-adapter/wiki/Deviations): where the adapter does not deliver what VanillaBP promises.
-- [Extending the adapter](https://github.com/camunda-community-hub/vanillabp-camunda7-adapter/wiki/Extending-the-adapter): for an extension running inside the engine. The interfaces are
+- [Deviations](https://github.com/vanillabp/camunda7-adapter/wiki/Deviations): where the adapter does not deliver what VanillaBP promises.
+- [Extending the adapter](https://github.com/vanillabp/camunda7-adapter/wiki/Extending-the-adapter): for an extension running inside the engine. The interfaces are
   called `CibSevenEngineCustomizer`, `CibSevenEngineFacts` and so on, in the package `io.vanillabp.cibseven`.
 
 ## CIB seven's modeler tables
@@ -117,7 +117,7 @@ are missing.
 
 The optional module `cibseven-adapter-spring-boot-webapps` serves CIB seven's Cockpit, Tasklist and Admin against
 the engines of the adapter, like the module of the Camunda 7 adapter does, see
-[Cockpit, Tasklist and Admin](https://github.com/camunda-community-hub/vanillabp-camunda7-adapter/wiki/Cockpit-Tasklist-and-Admin). The applications are at
+[Cockpit, Tasklist and Admin](https://github.com/vanillabp/camunda7-adapter/wiki/Cockpit-Tasklist-and-Admin). The applications are at
 `/camunda/app/cockpit/`, `/camunda/app/tasklist/` and `/camunda/app/admin/`. `/camunda` itself shows a page of
 CIB seven and does not redirect.
 
