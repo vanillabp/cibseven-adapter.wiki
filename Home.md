@@ -21,6 +21,8 @@ and the setup on Spring Boot and Quarkus. Read it first.
    The classic web applications at `/camunda`, and the secret CIB seven's webclient needs.
 1. [Engine plugins](#engine-plugins)<br>
    The CIB seven class names of SPIN, and why `camunda-xstream` does not work.
+1. [Engine settings without a key](#engine-settings-without-a-key)<br>
+   Where to look up which settings of CIB seven the adapter passes on, and where new ones turn up.
 1. [Migrating from Camunda 7](#migrating-from-camunda-7)<br>
    One database switched over, or both engines side by side in one application.
 1. [Supported CIB seven version](#supported-cib-seven-version)<br>
@@ -157,6 +159,20 @@ vanillabp:
 The dependencies are `org.cibseven.bpm:cibseven-engine-plugin-spin` and
 `org.cibseven.spin:cibseven-spin-dataformat-json-jackson`. `camunda-xstream` is built against Camunda's packages
 and does not run on CIB seven.
+
+## Engine settings without a key
+
+The adapter passes on only some settings of the engine. The file
+[`client-configuration-inventory.yml`](https://github.com/vanillabp/cibseven-adapter/blob/main/client-configuration-inventory.yml)
+in the repository lists all of them. For each setting it says which key of the adapter sets it, that the adapter
+sets it itself, or why you do not need it. CIB seven has a few settings which Camunda 7 does not have, so this
+list is not the one of the Camunda 7 adapter. You can still reach a setting without a key with an engine plugin,
+see [Engine plugins](#engine-plugins).
+
+When a new CIB seven version brings a setting which the file does not list, a check opens an issue labelled
+`client-configuration` in the repository. You find these issues in the
+[project of the Camunda 7 adapter and its forks](https://github.com/orgs/vanillabp/projects/3). If you need one of
+these settings, say so there.
 
 ## Migrating from Camunda 7
 
