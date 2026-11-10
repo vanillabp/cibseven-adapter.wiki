@@ -91,6 +91,8 @@ These pages of the Camunda 7 adapter describe this adapter, too:
   setters of the engine configuration, and CIB seven kept all of them. One key on that page is not an adapter key:
   `message-time-to-live`. It names no adapter id. You set it for a workflow module, a workflow or a single message,
   for example `vanillabp.workflow-modules.<module>.message-time-to-live`.
+  CIB seven's Spring Boot starter kept the prefix `camunda.bpm.*`, so such a key in your configuration ends the start
+  here as well, and the message says what to write instead.
 - [What becomes of a shared value](https://github.com/vanillabp/camunda7-adapter/wiki/What-becomes-of-a-shared-value): what the engine stores as itself, and the
   serialization format the rest needs.
 - [A suspended workflow](https://github.com/vanillabp/camunda7-adapter/wiki/A-suspended-workflow): what your call and the outbox do while a process instance is
@@ -121,7 +123,8 @@ The optional module `cibseven-adapter-spring-boot-webapps` serves CIB seven's Co
 the engines of the adapter, like the module of the Camunda 7 adapter does, see
 [Cockpit, Tasklist and Admin](https://github.com/vanillabp/camunda7-adapter/wiki/Cockpit-Tasklist-and-Admin). The applications are at
 `/camunda/app/cockpit/`, `/camunda/app/tasklist/` and `/camunda/app/admin/`. `/camunda` itself shows a page of
-CIB seven and does not redirect.
+CIB seven and does not redirect. `camunda.bpm.webapp.application-path` does not move these applications. With CIB
+seven 2.2 it moves the new webclient instead.
 
 CIB seven's starter also brings its new webclient, at `/webapp`. **It needs a secret**, or the application does
 not start: `cibseven.webclient.authentication.jwtSecret`, a base64 text of at least 155 characters. The adapter
@@ -183,9 +186,10 @@ replace the dependency of the Camunda 7 adapter by the one of this adapter, and 
 from `camunda7` to `cibseven`. Keep the id, `data-source-name` and `table-prefix`. Replace Camunda class names in
 your configuration, for example the SPIN plugin class. Run CIB seven's database upgrade scripts as its manual says.
 
-The first start deploys a new version of every process, because the deployments now carry the source
-`cibseven:<adapter-id>` instead of `camunda7:<adapter-id>`. Running workflows stay on their version and finish
-there. The adapter counts the old deployments as its own, so it does not report them as somebody else's.
+The first start deploys no new version. Both adapters write the same source into a deployment,
+`<adapter-id>:<workflow-module-id>`, so the engine finds the deployments of the Camunda 7 adapter and keeps them.
+Running workflows go on where they are. The adapter counts these deployments as its own, so it does not report them
+as somebody else's.
 
 **Side by side**, with VanillaBP's migration feature: the Camunda 7 adapter keeps serving the workflows which run
 on it, and new workflows start on CIB seven. List both, CIB seven first, and give them separate tables:
