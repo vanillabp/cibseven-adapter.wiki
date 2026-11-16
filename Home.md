@@ -1,5 +1,8 @@
 ## VanillaBP adapter for CIB seven
 
+This wiki describes the CIB seven adapter of VanillaBP 2.0, the current major version. There is no
+version of this adapter for VanillaBP 1.
+
 This adapter connects a [VanillaBP](https://www.vanillabp.io) business application to
 [CIB seven](https://cibseven.org), an **embedded** workflow engine. CIB seven is a fork of Camunda 7 by CIB software
 GmbH: same API, same database tables, new package names. This adapter is the
