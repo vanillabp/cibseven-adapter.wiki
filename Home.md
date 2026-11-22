@@ -20,8 +20,8 @@ and the setup on Spring Boot and Quarkus. Read it first.
    The pages of the Camunda 7 adapter which describe this adapter, too.
 1. [CIB seven's modeler tables](#cib-sevens-modeler-tables)<br>
    The one new key, `modeler-enabled`, and why it is `false`.
-1. [Cockpit, Tasklist and Admin](#cockpit-tasklist-and-admin)<br>
-   The classic web applications at `/camunda`, and the secret CIB seven's webclient needs.
+1. [Web applications](#web-applications)<br>
+   CIB seven's webclient at `/webapp`, and the classic Cockpit, Tasklist and Admin as an option.
 1. [Engine plugins](#engine-plugins)<br>
    The CIB seven class names of SPIN, and why `camunda-xstream` does not work.
 1. [Engine settings without a key](#engine-settings-without-a-key)<br>
@@ -44,7 +44,7 @@ On Spring Boot you need one dependency:
 <dependency>
   <groupId>io.vanillabp</groupId>
   <artifactId>cibseven-adapter-spring-boot</artifactId>
-  <version>2.0.0-2.2</version>
+  <version>2.0.0-3.0</version>
 </dependency>
 ```
 
@@ -59,11 +59,11 @@ On Quarkus, VanillaBP and the adapter are both extensions:
 <dependency>
   <groupId>io.vanillabp</groupId>
   <artifactId>cibseven-adapter-quarkus</artifactId>
-  <version>2.0.0-2.2</version>
+  <version>2.0.0-3.0</version>
 </dependency>
 ```
 
-The `-2.2` at the end of the version is the CIB seven minor the adapter is built for. Quarkus runs in JVM mode only,
+The `-3.0` at the end of the version is the CIB seven minor the adapter is built for. Quarkus runs in JVM mode only,
 as with Camunda 7.
 
 If CIB seven is the only engine of the application, the dependency is all it takes: the adapter id is then the
@@ -109,8 +109,8 @@ These pages of the Camunda 7 adapter describe this adapter, too:
 ## CIB seven's modeler tables
 
 CIB seven 2.2 added a modeler and an AI chat to the engine, with tables of their own (`MOD_*` and
-`CHAT_MESSAGES`). The engine switches them on by default. VanillaBP does not use them, so the adapter switches
-them off:
+`CHAT_MESSAGES`). CIB seven 3.0 calls them the webclient extensions. VanillaBP does not use them, so the adapter
+switches them off in every engine, whatever the default of the CIB seven version is:
 
 | Key                                               | Default | What it does |
 |---------------------------------------------------|---------|-------------------------------------------------------------|
@@ -120,33 +120,16 @@ There is only the adapter level, because the setting belongs to the engine. With
 prefixed modeler tables have to be there, like every other table of a prefixed engine. The start says so if they
 are missing.
 
-## Cockpit, Tasklist and Admin
+## Web applications
 
-The optional module `cibseven-adapter-spring-boot-webapps` serves CIB seven's Cockpit, Tasklist and Admin against
-the engines of the adapter, like the module of the Camunda 7 adapter does, see
-[Cockpit, Tasklist and Admin](https://github.com/vanillabp/camunda7-adapter/wiki/Cockpit-Tasklist-and-Admin). The applications are at
-`/camunda/app/cockpit/`, `/camunda/app/tasklist/` and `/camunda/app/admin/`. `/camunda` itself shows a page of
-CIB seven and does not redirect. `camunda.bpm.webapp.application-path` does not move these applications. With CIB
-seven 2.2 it moves the new webclient instead.
+The optional module `cibseven-adapter-spring-boot-webapps` serves CIB seven's new **webclient** at `/webapp`
+against the engines of the adapter. It needs a secret, `cibseven.webclient.authentication.jwtSecret`. The classic
+**Cockpit, Tasklist and Admin** at `/camunda` are deprecated by CIB seven. They are in a module of their own,
+`cibseven-adapter-spring-boot-webapps-legacy`, which you add yourself. The key `vanillabp.webapps.ui` chooses
+`webclient` (the default), `legacy` or `both`.
 
-CIB seven's starter also brings its new webclient, at `/webapp`. **It needs a secret**, or the application does
-not start: `cibseven.webclient.authentication.jwtSecret`, a base64 text of at least 155 characters. The adapter
-does not make one up, because every instance of your application has to use the same one. It checks the key while
-the application starts and tells you what is missing. To make a secret:
-
-```bash
-openssl rand -base64 120 | tr -d '\n'
-```
-
-```yaml
-cibseven:
-  webclient:
-    authentication:
-      jwtSecret: ${WEBCLIENT_JWT_SECRET}
-```
-
-Whether the new webclient shows the engines of VanillaBP has not been tested yet. The web applications of the
-Camunda 7 adapter and of this adapter in one application are not supported: both want `/camunda`.
+[Web applications](Web-applications) describes both, the keys and the paths. Read it if your application served
+Cockpit at `/camunda` with Camunda 7: `camunda.bpm.webapp.application-path` moves the webclient now.
 
 ## Engine plugins
 
@@ -220,8 +203,8 @@ of the VanillaBP wiki.
 
 ## Supported CIB seven version
 
-The adapter `2.0.0-2.2` is built and tested with CIB seven 2.2.0. CIB seven publishes only its minors on Maven
-Central. Its patch releases (`2.2.1` and so on) are for customers of its paid editions.
+The adapter `2.0.0-3.0` is built and tested with CIB seven 3.0.0. CIB seven publishes only its minors on Maven
+Central. Its patch releases (`3.0.1` and so on) are for customers of its paid editions.
 
 - **A patch of the same minor is fine.** It keeps the API and the database schema. Set it in your own dependency
   management, for instance with the `org.cibseven.bpm:cibseven-bom` of the patch.
