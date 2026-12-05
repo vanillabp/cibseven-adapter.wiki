@@ -138,7 +138,10 @@ and each default allows only what VanillaBP itself uses. If your models need mor
 There is only the adapter level, because the settings belong to the engine. What the defaults mean:
 
 - **A shell task or a mail task does not deploy.** The start ends, and the message names the element and the key.
-  An external task deploys if you mark it as implemented externally, as before.
+  VanillaBP itself uses no external tasks. The entry `external` in the default is for a task which something
+  else serves: mark it with `implemented-externally: true`, see
+  [A task something else serves](https://github.com/vanillabp/adapter-platform-integration/wiki/Workflow-tasks#a-task-something-else-serves).
+  That property is your consent, task by task. An external task without it does not deploy.
 - **A model with a script does not deploy either.** The start ends, and the message names the element, the
   language and the key. This covers script tasks (also with `camunda:resource`), scripts in execution listeners,
   task listeners and input or output parameters, and conditions with a `language` attribute, also the completion
