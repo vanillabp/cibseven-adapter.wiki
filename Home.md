@@ -139,9 +139,13 @@ There is only the adapter level, because the settings belong to the engine. What
 
 - **A shell task or a mail task does not deploy.** The start ends, and the message names the element and the key.
   An external task deploys if you mark it as implemented externally, as before.
-- **A script deploys, but a workflow which reaches it fails there.** The engine checks the language of a script only
-  when it runs it. So the adapter writes a warning at the start, which names the script and the key. To run Groovy
-  scripts, write `execution-allow-list: [external, groovy]`.
+- **A model with a script does not deploy either.** The start ends, and the message names the element, the
+  language and the key. This covers script tasks (also with `camunda:resource`), scripts in execution listeners,
+  task listeners and input or output parameters, and conditions with a `language` attribute, also the completion
+  condition of a multi-instance activity. The engine itself checks the language only when a workflow reaches the
+  script, so without this check the model would deploy and fail later. To run Groovy scripts, write
+  `execution-allow-list: [external, groovy]`. A model which is already in the engine stays readable and only gets
+  a warning.
 - **An expression may not reach the engine's services**, for example
   `${execution.processEngineServices.runtimeService}`. The engine's own deny list holds as well: reflection,
   `lang:import`, the engine configuration, `java.lang.Runtime` and a few more. What VanillaBP models use works: an
